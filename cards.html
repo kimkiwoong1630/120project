@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- Google Analytics 4 : index.html과 같은 측정 ID -->
+<script>
+  window.GA_ID='G-HG2PBNFTPJ';
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  if(/^G-[A-Z0-9]+$/.test(GA_ID)&&GA_ID!=='G-XXXXXXXXXX'){
+    var s=document.createElement('script');s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+    document.head.appendChild(s);
+    var me=false;try{me=localStorage.getItem('ga_me')==='1';}catch(e){}if(me){gtag('set',{traffic_type:'internal'});}gtag('js',new Date());gtag('config',GA_ID);
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>120 PROJECT · 카드로 보기</title>
+<meta name="description" content="120 PROJECT 서비스와 진행 방식을 카드 이미지 9장으로, 받아 보시는 산출물(진단서·기준정보 정비·운영 방법서·현황판)을 예시 이미지 4장으로 정리했습니다.">
+<meta property="og:title" content="120 PROJECT · 카드로 보는 서비스와 진행 방식">
+<meta property="og:description" content="무료 진단부터 수행·인계까지, 그리고 실제로 받아 보시는 산출물 예시를 이미지로 확인하세요.">
+<meta property="og:url" content="https://120project.kr/cards.html">
+<meta property="og:image" content="https://120project.kr/images/cards/c01.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* 카드뉴스 갤러리: 실제 PNG 이미지(1080×1350)를 모아 보고, 크게 넘겨 보고, 저장·공유하는 페이지.
+   색·글꼴은 홈페이지와 동일 — 그린 #1F8A4C, 라임 #A6D84F; Noto Sans KR + Inter 숫자.
+   이미지 원본 생성 HTML은 저장소 밖(작업용)이며, 내용 수정 시 images/cards/*.png 를 교체합니다. */
+  :root{--green:#1F8A4C;--green-dk:#166B3A;--lime:#A6D84F;--mint:#DCEFD9;--bg:#F5F8F2;--ink:#1B2420;--sub:#56635C;--line:#E2E9E0}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .num{font-family:'Inter',sans-serif;letter-spacing:-0.04em}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:900}
+  .logo .num{color:var(--green);font-size:25px}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--lime)}
+  .logo small{font-size:12px;letter-spacing:.25em;color:var(--sub);font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;font-weight:700;padding:13px 22px;border-radius:999px;font-size:15px;border:0;cursor:pointer;font-family:inherit;text-align:center;min-height:44px;gap:6px}
+  .btn:hover{background:var(--green-dk)}
+  .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+  .btn.ghost:hover{background:var(--mint)}
+  .btn.sm{padding:10px 16px;font-size:14px}
+  .btn:focus-visible,.chips a:focus-visible,.tile:focus-visible,.lb button:focus-visible,.lb a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+  @media(max-width:520px){header .hide-m{display:none}}
+
+  .intro{background:var(--bg);padding:56px 0 30px}
+  .intro .lab{font-size:14px;font-weight:700;color:var(--green);margin-bottom:8px}
+  .intro h1{font-size:clamp(28px,4.4vw,44px);font-weight:900;line-height:1.2;margin-bottom:12px;text-wrap:balance}
+  .intro p{color:var(--sub);font-size:17px;max-width:660px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:none}
+  .chips a{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+  .chips a b{color:var(--green);font-family:'Inter'}
+  .chips a:hover{border-color:var(--green);color:var(--green)}
+
+  section.set{padding:56px 0;border-bottom:1px solid var(--line)}
+  section.set.alt{background:var(--bg)}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .head h2{font-size:clamp(23px,3.2vw,32px);font-weight:900;line-height:1.3}
+  .head p{color:var(--sub);font-size:16px;max-width:620px;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+  .tile{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:zoom-in;padding:0;font:inherit;color:inherit;text-align:left;width:100%;box-shadow:0 10px 30px rgba(31,138,76,.06)}
+  .tile img{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--bg)}
+  .tile .cap{display:flex;gap:8px;align-items:baseline;padding:12px 14px 14px;font-size:14.5px;font-weight:700;line-height:1.4}
+  .tile .cap b{font-family:'Inter';color:var(--green);flex:none}
+  @media(prefers-reduced-motion:no-preference){.tile{transition:transform .2s,box-shadow .2s}.tile:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(31,138,76,.12)}}
+  .disc{font-size:13.5px;color:var(--sub);margin-top:16px}
+
+  .cta{padding:64px 0}
+  .ask{background:var(--ink);color:#fff;border-radius:28px;padding:40px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .ask h2{color:#fff;font-size:clamp(23px,3.2vw,32px);font-weight:900}
+  .ask p{color:rgba(255,255,255,.75);margin-top:6px}
+  .ask .v{font-family:'Inter';font-weight:800;font-size:20px;color:var(--lime);display:block;margin-top:8px}
+  .ask .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .ask .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+  .ask .btn.ghost:hover{background:rgba(255,255,255,.1)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* 크게 보기 */
+  .lb{position:fixed;inset:0;background:#0F1612;z-index:50;display:none;flex-direction:column;padding:12px 12px 16px}
+  .lb.on{display:flex}
+  .lb .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;gap:10px;margin-bottom:10px}
+  .lb .bar b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lb .bar .cnt{font-family:'Inter';color:var(--lime);margin-right:8px}
+  .lb .acts{display:flex;gap:8px;flex:none}
+  .lb button,.lb a.b{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 16px;font:700 14px 'Noto Sans KR';min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+  .lb a.b{background:var(--lime)}
+  .lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;touch-action:pan-y}
+  .lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);user-select:none;-webkit-user-drag:none}
+  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%!important;padding:0!important;justify-content:center;font-size:22px!important;opacity:.9}
+  .lb .prev{left:4px}.lb .next{right:4px}
+  .lb .hint{color:rgba(255,255,255,.6);font-size:13px;text-align:center;margin-top:10px}
+  @media(max-width:600px){.lb .nav{display:none!important}.lb .bar b{font-size:14px}.lb button,.lb a.b{padding:10px 13px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="120 PROJECT 홈"><span class="num">120</span><span class="dot"></span><small>PROJECT</small></a>
+    <div style="display:flex;gap:8px">
+      <a href="index.html" class="btn sm ghost hide-m">홈으로</a>
+      <a href="index.html#contact" class="btn sm">무료 진단 신청</a>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="lab">서비스 · 진행 방식 · 산출물 예시</div>
+    <h1>카드로 보는 120 PROJECT</h1>
+    <p>무엇을 해 드리는지, 어떤 순서로 진행되는지, 끝나면 무엇을 받아 보시는지 이미지로 정리했습니다. 누르면 크게 넘겨 볼 수 있고, 이미지를 저장해 사내 공유용으로 쓰셔도 됩니다.</p>
+    <nav class="chips" aria-label="바로가기">
+      <a href="#service"><b>9</b>서비스·진행 방식 카드</a>
+      <a href="#examples"><b>4</b>받아 보는 산출물 예시</a>
+      <a href="guide.html">도식으로 자세히 보기 →</a>
+    </nav>
+  </div>
+</section>
+
+<section class="set" id="service">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>서비스·진행 방식 카드 9장</h2><p>처음 보시는 분은 1번부터 차례로 넘겨 보세요. 3분이면 전체 흐름이 잡힙니다.</p></div>
+      <button class="btn sm ghost" data-open="0">1번부터 넘겨 보기 →</button>
+    </div>
+    <div class="grid" id="g1"></div>
+  </div>
+</section>
+
+<section class="set alt" id="examples">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>받아 보는 산출물 예시 4장</h2><p>무료 진단 결과지부터 MES 재가동 단계별 산출물까지, 실제로 이런 모양으로 전달됩니다.</p></div>
+      <button class="btn sm ghost" data-open="9">예시 넘겨 보기 →</button>
+    </div>
+    <div class="grid" id="g2"></div>
+    <p class="disc">※ 예시 이미지의 회사명·수치·화면은 설명을 위한 가상 샘플입니다. 실제 사례 수치는 비밀유지를 위해 회사명 없이 근사값으로 표기합니다.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="ask">
+      <div>
+        <h2>우리 공장 진단서도 받아 보세요</h2>
+        <p>30분 무료 진단 후 3영업일 안에 산출물 예시 ① 같은 한 장을 보내 드립니다.</p>
+        <span class="v">010-2647-1630 · kkwhero@gmail.com</span>
+      </div>
+      <div class="btns">
+        <a href="sms:01026471630" class="btn ghost">문자 보내기</a>
+        <a href="index.html#contact" class="btn">무료 진단 신청</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b class="num" style="color:var(--green)">120</b> PROJECT · 중소 제조 MES·스마트공장 컨설팅 · 120project.kr</span>
+    <span>© 2026 120 PROJECT</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="bar">
+    <b><span class="cnt" id="lbCnt"></span><span id="lbTitle"></span></b>
+    <div class="acts">
+      <button id="lbShare" hidden>공유</button>
+      <a class="b" id="lbSave" download>저장</a>
+      <button id="lbClose">닫기</button>
+    </div>
+  </div>
+  <div class="stage" id="lbStage">
+    <button class="nav prev" id="lbPrev" aria-label="이전 이미지">‹</button>
+    <img id="lbImg" alt="">
+    <button class="nav next" id="lbNext" aria-label="다음 이미지">›</button>
+  </div>
+  <div class="hint">← → 키 또는 옆으로 밀어서 넘기기</div>
+</div>
+
+<script>
+(function(){
+  var items=[
+    ['c01','120 PROJECT 한눈에 보기','멈춘 MES는 다시 돌리고, 처음이라면 제대로 시작합니다. 제조 현장 20년, MES 구축·고도화 4회, 30분 무료 진단.'],
+    ['c02','MES가 멈추는 7가지 이유','기준정보 미정비, 입력만 하고 돌려받는 게 없음, ERP·MES 이중 입력, 공급사 지원 종료, 담당자 부재, 너무 넓은 구축 범위, 경영 지표와 단절.'],
+    ['c03','공장 상태별 추천 경로 A·B·C','A: MES 없음 → 진단·사업계획서·구축 PM. B: MES가 안 쓰임 → MES 재가동 12~16주. C: 데이터가 쌓이는 공장 → AI 과제 정의·계획서·PM.'],
+    ['c04','무료 MES 현황 진단','30분 인터뷰, 7개 영역 점검, 3영업일 안에 결과 회신. 무료는 무엇을 먼저 할지, 유료는 어떻게 할지.'],
+    ['c05','첫 연락부터 인계까지 5단계','문의, 30분 진단, 결과 회신(여기까지 무료), 범위·견적 합의, 수행·인계.'],
+    ['c06','서비스 4가지와 진단 모듈','MES 재가동, 사업계획서 작성 지원, MES 구축 PM, AI 데이터 수집 설계. 진단 모듈 M1~M6.'],
+    ['c07','MES 재가동 12~16주 로드맵','진단 1~2주, 정비 3~8주, 재가동 7~12주, 정착 11~16주. W2 진단 보고, W8 기준정보 확정, W12 핵심 공정 정상화, W16 인수인계.'],
+    ['c08','누가 무엇을 하나요','우리 공장은 결정·운영, 120 PROJECT는 진단·계획·PM·검수, 공급기업은 개발·설치·유지보수.'],
+    ['c09','무료 진단 신청','전화 010-2647-1630, 메일 kkwhero@gmail.com. 구미·대구·경북 방문, 그 외 지역 화상 진단.'],
+    ['e01','산출물 예시 ① 현황 진단 1장','7개 영역 점수 레이더, 가장 큰 문제 3가지, 공장 유형과 추천 범위가 담긴 진단서 샘플.'],
+    ['e02','산출물 예시 ② 기준정보 정비 전·후','같은 부품에 코드가 셋이던 품목 기준정보를 1物 1코드, 실제 공정과 일치하는 라우팅으로 정비한 샘플.'],
+    ['e03','산출물 예시 ③ 공정별 운영 방법서','화면 위치 번호와 입력 순서, 예외 상황 대처를 한 장에 담은 작업실적 등록 방법서 샘플.'],
+    ['e04','산출물 예시 ④ 매일 보는 현황판','계획 대비 실적, 실적 등록률, 불량률, 설비별 달성률과 비가동 원인을 보여 주는 현황판 샘플.']
+  ];
+  var src=function(i){return 'images/cards/'+items[i][0]+'.png'};
+  var tile=function(i,label){return '<button class="tile" data-open="'+i+'" aria-label="'+items[i][1]+' 크게 보기"><img src="'+src(i)+'" width="1080" height="1350" loading="'+(i<3?'eager':'lazy')+'" alt="'+items[i][1]+' — '+items[i][2]+'"><span class="cap"><b>'+label+'</b>'+items[i][1].replace(/^산출물 예시 [①②③④] /,'')+'</span></button>'};
+  var g1='',g2='';
+  for(var i=0;i<items.length;i++){if(i<9)g1+=tile(i,String(i+1).padStart(2,'0'));else g2+=tile(i,'①②③④'.charAt(i-9))}
+  document.getElementById('g1').innerHTML=g1;document.getElementById('g2').innerHTML=g2;
+
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cur=0,last=null;
+  var $=function(id){return document.getElementById(id)};
+  function show(i){
+    cur=(i+items.length)%items.length;
+    img.src=src(cur);img.alt=items[cur][1]+' — '+items[cur][2];
+    $('lbTitle').textContent=items[cur][1];$('lbCnt').textContent=(cur+1)+' / '+items.length;
+    $('lbSave').href=src(cur);$('lbSave').setAttribute('download','120project_'+items[cur][0]+'.png');
+    new Image().src=src((cur+1)%items.length);
+    if(window.gtag)gtag('event','card_view',{card_id:items[cur][0]});
+  }
+  function open(i){last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';$('lbClose').focus()}
+  function close(){lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-open]');if(t){open(+t.dataset.open)}});
+  $('lbClose').onclick=close;$('lbPrev').onclick=function(){show(cur-1)};$('lbNext').onclick=function(){show(cur+1)};
+  $('lbStage').addEventListener('click',function(e){if(e.target.id==='lbStage')close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+  var x0=null;
+  $('lbStage').addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  $('lbStage').addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null});
+  if(navigator.share){var sb=$('lbShare');sb.hidden=false;sb.onclick=function(){navigator.share({title:'120 PROJECT · '+items[cur][1],text:items[cur][2],url:'https://120project.kr/cards.html'}).catch(function(){})}}
+  $('lbSave').addEventListener('click',function(){if(window.gtag)gtag('event','card_save',{card_id:items[cur][0]})});
+})();
+</script>
+</body>
+</html>
