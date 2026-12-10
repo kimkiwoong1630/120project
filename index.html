@@ -7,7 +7,8 @@
   window.GA_ID='G-HG2PBNFTPJ';
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
-  if(/^G-[A-Z0-9]+$/.test(GA_ID)&&GA_ID!=='G-XXXXXXXXXX'){
+  // 120project.kr에서만 작동: localhost·파일로 연 미리보기는 통계에서 빠진다
+  if(/^G-[A-Z0-9]+$/.test(GA_ID)&&GA_ID!=='G-XXXXXXXXXX'&&/(^|\.)120project\.kr$/.test(location.hostname)){
     var s=document.createElement('script');s.async=true;
     s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
     document.head.appendChild(s);
